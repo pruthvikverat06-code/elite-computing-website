@@ -718,6 +718,254 @@ if (marqueeRow1 && marqueeRow2) {
     row2Clients.map((c) => buildClientCard(c, true)).join('');
 }
 
+// ==========================================================================
+// Complete Segmented Products & Services Catalog (26 Unique Items, 5 Categories)
+// ==========================================================================
+
+const CATALOG_ITEMS = [
+  // 1. Computing (7 items)
+  {
+    category: 'computing',
+    categoryLabel: 'Computing',
+    title: 'Laptops & Notebooks',
+    desc: 'Business, premium, creative and gaming laptops.',
+    brands: ['Dell', 'HP', 'Lenovo', 'Apple', 'Acer', 'ASUS']
+  },
+  {
+    category: 'computing',
+    categoryLabel: 'Computing',
+    title: 'Desktops & All-in-One PCs',
+    desc: 'Business desktops and All-in-One systems.',
+    brands: ['Dell', 'HP', 'Lenovo', 'Acer', 'ASUS', 'Apple']
+  },
+  {
+    category: 'computing',
+    categoryLabel: 'Computing',
+    title: 'Professional Workstations',
+    desc: 'For CAD/CAE, rendering, simulation, AI/ML and data science.',
+    brands: ['HP Z', 'Dell Precision', 'Lenovo ThinkStation', 'NVIDIA', 'AMD']
+  },
+  {
+    category: 'computing',
+    categoryLabel: 'Computing',
+    title: 'Apple Mac Systems',
+    desc: 'MacBook Air and Pro, iMac, Mac mini and Mac Studio.',
+    brands: ['Apple']
+  },
+  {
+    category: 'computing',
+    categoryLabel: 'Computing',
+    title: 'Custom PCs & High-Performance Computing',
+    desc: 'Gaming, rendering, AI and engineering builds.',
+    brands: ['AMD', 'Intel', 'NVIDIA', 'Gigabyte']
+  },
+  {
+    category: 'computing',
+    categoryLabel: 'Computing',
+    title: 'Components & Upgrades',
+    desc: 'Processors, graphics cards, memory, drives, power supplies and server parts.',
+    brands: []
+  },
+  {
+    category: 'computing',
+    categoryLabel: 'Computing',
+    title: 'Peripherals & IT Accessories',
+    desc: 'Keyboards, mice, webcams, headsets, docks, adapters and cables.',
+    brands: ['Logitech', 'Jabra', 'Poly']
+  },
+
+  // 2. Infrastructure (6 items)
+  {
+    category: 'infrastructure',
+    categoryLabel: 'Infrastructure',
+    title: 'Enterprise Servers',
+    desc: 'For ERP, databases, virtualisation, backup, AI and private cloud.',
+    brands: ['HPE', 'Dell', 'Lenovo']
+  },
+  {
+    category: 'infrastructure',
+    categoryLabel: 'Infrastructure',
+    title: 'AI Workstations & GPU Servers',
+    desc: 'GPU systems for AI, machine learning, rendering and video editing.',
+    brands: ['NVIDIA', 'Dell', 'HPE', 'Lenovo']
+  },
+  {
+    category: 'infrastructure',
+    categoryLabel: 'Infrastructure',
+    title: 'Storage & Data Backup',
+    desc: 'SSD/HDD, NVMe, NAS, DAS, RAID and enterprise backup.',
+    brands: ['SanDisk', 'EVM', 'Western Digital', 'Seagate', 'Synology', 'QNAP']
+  },
+  {
+    category: 'infrastructure',
+    categoryLabel: 'Infrastructure',
+    title: 'Networking & Wireless',
+    desc: 'Switches, routers, Wi-Fi 6/6E/7, SFP modules and cabling.',
+    brands: ['Cisco', 'Aruba', 'D-Link', 'TP-Link', 'Ubiquiti', 'Grandstream']
+  },
+  {
+    category: 'infrastructure',
+    categoryLabel: 'Infrastructure',
+    title: 'UPS & Critical Power',
+    desc: 'Online, line-interactive and rack-mount UPS with sizing support.',
+    brands: ['Vertiv', 'APC', 'Hitachi', 'Microtek']
+  },
+  {
+    category: 'infrastructure',
+    categoryLabel: 'Infrastructure',
+    title: 'Industrial & Embedded Computing',
+    desc: 'Fanless and panel PCs, embedded systems and automation hardware.',
+    brands: ['Advantech']
+  },
+
+  // 3. Security (2 items)
+  {
+    category: 'security',
+    categoryLabel: 'Security',
+    title: 'Cybersecurity & Firewalls',
+    desc: 'Next-generation firewalls, UTM, VPN, endpoint and email security.',
+    brands: ['Sophos', 'Fortinet', 'Microsoft']
+  },
+  {
+    category: 'security',
+    categoryLabel: 'Security',
+    title: 'CCTV, Surveillance & Access',
+    desc: 'IP and analog cameras, DVR/NVR, access control and biometrics.',
+    brands: ['CP Plus', 'Hikvision', 'Honeywell']
+  },
+
+  // 4. Workplace (4 items)
+  {
+    category: 'workplace',
+    categoryLabel: 'Workplace',
+    title: 'Printers, MFPs & Scanners',
+    desc: 'Laser, multifunction, ink-tank and label printers.',
+    brands: ['HP', 'Canon', 'Epson', 'Zebra', 'Honeywell']
+  },
+  {
+    category: 'workplace',
+    categoryLabel: 'Workplace',
+    title: 'Barcode, RFID & Mobility',
+    desc: 'Scanners, RFID, mobile computers and POS hardware.',
+    brands: ['Zebra', 'Honeywell']
+  },
+  {
+    category: 'workplace',
+    categoryLabel: 'Workplace',
+    title: 'Monitors & Professional Displays',
+    desc: 'Business, 4K, USB-C and large-format displays.',
+    brands: ['Dell', 'HP', 'Lenovo', 'Acer', 'ASUS', 'Newline']
+  },
+  {
+    category: 'workplace',
+    categoryLabel: 'Workplace',
+    title: 'Interactive Panels & Collaboration',
+    desc: 'Flat panels, digital whiteboards and meeting-room systems.',
+    brands: ['Newline']
+  },
+
+  // 5. Software and Services (7 items)
+  {
+    category: 'software-services',
+    categoryLabel: 'Software & Services',
+    title: 'Software & Licensing',
+    desc: 'Windows, Office, Server, Adobe, CorelDRAW and antivirus, with volume licensing support.',
+    brands: ['Microsoft', 'Adobe', 'Quick Heal', 'Corel']
+  },
+  {
+    category: 'software-services',
+    categoryLabel: 'Software & Services',
+    title: 'Cloud & AI Solutions',
+    desc: 'Cloud infrastructure, migration and managed services.',
+    brands: ['Microsoft Azure', 'AWS', 'Google Cloud']
+  },
+  {
+    category: 'software-services',
+    categoryLabel: 'Software & Services',
+    title: 'Microsoft 365 & Google Workspace',
+    desc: 'Business email and collaboration set-up, migration and support.',
+    brands: ['Microsoft', 'Google']
+  },
+  {
+    category: 'software-services',
+    categoryLabel: 'Software & Services',
+    title: 'Business Application Licensing',
+    desc: 'Accounting, design and CAD software licences.',
+    brands: ['TallyPrime', 'Zoho', 'Autodesk', 'Adobe']
+  },
+  {
+    category: 'software-services',
+    categoryLabel: 'Software & Services',
+    title: 'Repair & AMC',
+    desc: 'Repair and yearly maintenance for desktops, laptops, servers, printers and networks.',
+    brands: []
+  },
+  {
+    category: 'software-services',
+    categoryLabel: 'Software & Services',
+    title: 'Laptop & Desktop Rentals',
+    desc: 'Flexible rentals for projects and growing teams.',
+    brands: []
+  },
+  {
+    category: 'software-services',
+    categoryLabel: 'Software & Services',
+    title: 'IT Procurement Solutions',
+    desc: 'Bulk and government procurement, configuration, warranty coordination and support.',
+    brands: []
+  }
+];
+
+const catalogGrid = document.getElementById('catalogGrid');
+const catalogTabs = document.querySelectorAll('.catalog-tab[data-category]');
+
+function renderCatalog(category = 'all') {
+  if (!catalogGrid) return;
+  const items = category === 'all'
+    ? CATALOG_ITEMS
+    : CATALOG_ITEMS.filter((item) => item.category === category);
+
+  catalogGrid.innerHTML = items.map((item) => {
+    const brandsHtml = item.brands.length
+      ? `<div class="catalog-card__brands">${item.brands.map((b) => `<span class="catalog-brand-pill">${b}</span>`).join('')}</div>`
+      : '';
+    return `
+      <article class="catalog-card" data-category="${item.category}">
+        <span class="catalog-card__cat">${item.categoryLabel}</span>
+        <h3 class="catalog-card__title">${item.title}</h3>
+        <p class="catalog-card__desc">${item.desc}</p>
+        ${brandsHtml}
+        <div class="catalog-card__footer">
+          <button type="button" class="catalog-card__cta" data-catalog-quote="${item.title}">
+            Request a quote <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  catalogGrid.querySelectorAll('[data-catalog-quote]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const title = btn.getAttribute('data-catalog-quote') || '';
+      navigateToContact({ service: title });
+    });
+  });
+}
+
+catalogTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const cat = tab.getAttribute('data-category') || 'all';
+    catalogTabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    renderCatalog(cat);
+  });
+});
+
+renderCatalog('all');
+
 // Initialize
 setActiveStage(0, false);
 updateBriefPreview(false);
