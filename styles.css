@@ -471,12 +471,26 @@ textarea {
 .hero__inner {
   position: relative;
   z-index: 10;
-  padding-top: 72px;
-  padding-bottom: 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding-top: 56px;
+  padding-bottom: 56px;
 }
 
 .hero__content {
+  width: 100%;
   max-width: 560px;
+}
+
+.hero__orbit-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+  min-width: 0;
 }
 
 .eyebrow {
@@ -586,12 +600,13 @@ textarea {
 
 /* Photorealistic Glass & Platinum 3D Orbital Centerpiece */
 .orbit-scene {
-  position: absolute;
+  position: relative;
   width: 760px;
   height: 760px;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-48%);
+  margin: -120px auto;
+  transform: translateX(-18px);
+  transform-origin: center center;
+  flex-shrink: 0;
   perspective: 1200px;
   z-index: 2;
 }
@@ -2414,6 +2429,8 @@ textarea {
   }
 
   .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
     padding-top: 0;
     padding-bottom: 0;
   }
@@ -2423,16 +2440,23 @@ textarea {
     max-width: 600px;
   }
 
+  .hero__orbit-col {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   /* Stack orbital animation cleanly BELOW text & buttons on tablet/mobile */
   .orbit-scene {
     position: relative;
+    left: auto;
     right: auto;
     top: auto;
-    left: 50%;
     width: 760px;
     height: 760px;
-    margin: -185px 0 -195px;
-    transform: translateX(-50%) scale(0.58);
+    margin: -185px auto -195px;
+    transform: scale(0.58);
     transform-origin: center center;
     opacity: 1;
     flex-shrink: 0;
@@ -2479,13 +2503,13 @@ textarea {
 
   .orbit-scene {
     position: relative;
+    left: auto;
     right: auto;
     top: auto;
-    left: 50%;
     width: 760px;
     height: 760px;
-    margin: -210px 0 -220px;
-    transform: translateX(-50%) scale(0.46);
+    margin: -210px auto -220px;
+    transform: scale(0.46);
     transform-origin: center center;
     opacity: 1;
   }
