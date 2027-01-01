@@ -1530,6 +1530,8 @@ textarea {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  opacity: 1;
+  visibility: visible;
 }
 
 .catalog-card {
@@ -1540,6 +1542,8 @@ textarea {
   border: 1px solid rgba(203, 213, 225, 0.14);
   background-color: #10182B;
   box-shadow: var(--shadow-card);
+  opacity: 1;
+  visibility: visible;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
