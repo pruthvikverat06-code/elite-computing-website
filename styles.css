@@ -31,7 +31,7 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 20px;
-  --container-max: 1220px;
+  --container-max: 1440px;
 }
 
 *,
@@ -74,7 +74,22 @@ textarea {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+@media (max-width: 1023px) {
+  .container {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 
 .text-accent {
@@ -574,7 +589,7 @@ textarea {
   position: absolute;
   width: 760px;
   height: 760px;
-  right: -40px;
+  right: 24px;
   top: 50%;
   transform: translateY(-48%);
   perspective: 1200px;
