@@ -76,7 +76,6 @@ const stageTitleEl = document.getElementById('stageTitle');
 const stageDescEl = document.getElementById('stageDesc');
 const stageDeliverablesEl = document.getElementById('stageDeliverables');
 const stageSelectBriefBtn = document.getElementById('stageSelectBriefBtn');
-const stageBtnNameEl = document.getElementById('stageBtnName');
 const stageNextBtn = document.getElementById('stageNextBtn');
 
 function setActiveStage(idx, shouldScroll = false) {
@@ -96,7 +95,6 @@ function setActiveStage(idx, shouldScroll = false) {
   stageFlowEl.textContent = stage.flow;
   stageTitleEl.textContent = stage.name;
   stageDescEl.textContent = stage.description;
-  stageBtnNameEl.textContent = stage.name;
   stageSelectBriefBtn.setAttribute('data-brief-stage', stage.name);
 
   stageDeliverablesEl.innerHTML = stage.deliverables
