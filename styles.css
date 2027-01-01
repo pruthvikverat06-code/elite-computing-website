@@ -1836,9 +1836,10 @@ textarea {
 
 .client-card {
   flex: 0 0 auto;
-  width: 224px;
-  height: 142px;
-  padding: 16px;
+  width: 232px;
+  min-height: 152px;
+  height: auto;
+  padding: 16px 14px;
   border-radius: 14px;
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-surface);
@@ -1913,9 +1914,9 @@ textarea {
   text-transform: uppercase;
   color: var(--text-body);
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.45;
+  word-break: normal;
   max-width: 100%;
 }
 
