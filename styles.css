@@ -151,7 +151,9 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  min-height: 78px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   gap: 24px;
 }
 
@@ -160,14 +162,18 @@ textarea {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  overflow: visible;
 }
 
 .brand-logo__img {
-  height: 44px;
+  height: 48px;
   width: auto;
+  object-fit: contain;
   display: block;
   filter: brightness(0) invert(1);
   opacity: 0.96;
+  transform: scale(1.15);
+  transform-origin: left center;
   transition: opacity 0.18s ease;
 }
 
@@ -177,6 +183,7 @@ textarea {
 
 .site-footer .brand-logo__img {
   height: 50px;
+  transform: none;
 }
 
 .brand-logo__fallback {
@@ -601,36 +608,84 @@ textarea {
 }
 
 @keyframes orbitLoop {
-  from { transform: rotateZ(0deg); }
-  to { transform: rotateZ(360deg); }
+  from {
+    transform: rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateZ(360deg);
+  }
 }
 
 @keyframes orbitCounterLoop {
-  from { transform: rotateZ(360deg); }
-  to { transform: rotateZ(0deg); }
+  from {
+    transform: rotateZ(360deg);
+  }
+
+  to {
+    transform: rotateZ(0deg);
+  }
 }
 
 @keyframes orbitDepthFade {
-  0%   { opacity: 0.55; transform: scale(0.92); }
-  25%  { opacity: 0.82; transform: scale(0.98); }
-  50%  { opacity: 1;    transform: scale(1.04); }
-  75%  { opacity: 0.82; transform: scale(0.98); }
-  100% { opacity: 0.55; transform: scale(0.92); }
+  0% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+
+  25% {
+    opacity: 0.82;
+    transform: scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  75% {
+    opacity: 0.82;
+    transform: scale(0.98);
+  }
+
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
 }
 
 @keyframes coreSpinCW {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 @keyframes coreSpinCCW {
-  from { transform: translate(-50%, -50%) rotate(360deg); }
-  to { transform: translate(-50%, -50%) rotate(0deg); }
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
 }
 
 @keyframes coreDotPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.75); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
 }
 
 .orbit-rotor {
@@ -665,21 +720,49 @@ textarea {
   transform-style: preserve-3d;
 }
 
-.orbit-node-arm--0 { transform: rotateZ(0deg)   translateY(-276px); }
-.orbit-node-arm--1 { transform: rotateZ(72deg)  translateY(-276px); }
-.orbit-node-arm--2 { transform: rotateZ(144deg) translateY(-276px); }
-.orbit-node-arm--3 { transform: rotateZ(216deg) translateY(-276px); }
-.orbit-node-arm--4 { transform: rotateZ(288deg) translateY(-276px); }
+.orbit-node-arm--0 {
+  transform: rotateZ(0deg) translateY(-276px);
+}
+
+.orbit-node-arm--1 {
+  transform: rotateZ(72deg) translateY(-276px);
+}
+
+.orbit-node-arm--2 {
+  transform: rotateZ(144deg) translateY(-276px);
+}
+
+.orbit-node-arm--3 {
+  transform: rotateZ(216deg) translateY(-276px);
+}
+
+.orbit-node-arm--4 {
+  transform: rotateZ(288deg) translateY(-276px);
+}
 
 .orbit-node-unangle {
   transform-style: preserve-3d;
 }
 
-.orbit-node-arm--0 .orbit-node-unangle { transform: rotateZ(0deg); }
-.orbit-node-arm--1 .orbit-node-unangle { transform: rotateZ(-72deg); }
-.orbit-node-arm--2 .orbit-node-unangle { transform: rotateZ(-144deg); }
-.orbit-node-arm--3 .orbit-node-unangle { transform: rotateZ(-216deg); }
-.orbit-node-arm--4 .orbit-node-unangle { transform: rotateZ(-288deg); }
+.orbit-node-arm--0 .orbit-node-unangle {
+  transform: rotateZ(0deg);
+}
+
+.orbit-node-arm--1 .orbit-node-unangle {
+  transform: rotateZ(-72deg);
+}
+
+.orbit-node-arm--2 .orbit-node-unangle {
+  transform: rotateZ(-144deg);
+}
+
+.orbit-node-arm--3 .orbit-node-unangle {
+  transform: rotateZ(-216deg);
+}
+
+.orbit-node-arm--4 .orbit-node-unangle {
+  transform: rotateZ(-288deg);
+}
 
 .orbit-node-counter {
   transform-style: preserve-3d;
@@ -705,11 +788,25 @@ textarea {
   animation: orbitDepthFade 45s linear infinite;
 }
 
-.orbit-node-arm--0 .orbit-node-btn { animation-delay: 0s; }
-.orbit-node-arm--1 .orbit-node-btn { animation-delay: -9s; }
-.orbit-node-arm--2 .orbit-node-btn { animation-delay: -18s; }
-.orbit-node-arm--3 .orbit-node-btn { animation-delay: -27s; }
-.orbit-node-arm--4 .orbit-node-btn { animation-delay: -36s; }
+.orbit-node-arm--0 .orbit-node-btn {
+  animation-delay: 0s;
+}
+
+.orbit-node-arm--1 .orbit-node-btn {
+  animation-delay: -9s;
+}
+
+.orbit-node-arm--2 .orbit-node-btn {
+  animation-delay: -18s;
+}
+
+.orbit-node-arm--3 .orbit-node-btn {
+  animation-delay: -27s;
+}
+
+.orbit-node-arm--4 .orbit-node-btn {
+  animation-delay: -36s;
+}
 
 .orbit-node-dot {
   width: 10px;
@@ -1487,13 +1584,23 @@ textarea {
 }
 
 @keyframes marqueeScrollLeft {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes marqueeScrollRight {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 .marquee-track {
@@ -2028,7 +2135,9 @@ textarea {
 
 /* Submit Button Spinner */
 @keyframes btnSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .btn-spinner {
@@ -2329,6 +2438,18 @@ textarea {
 }
 
 @media (max-width: 780px) {
+  .site-header__inner {
+    min-height: 68px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .brand-logo__img {
+    height: 40px;
+    transform: scale(1.1);
+    transform-origin: left center;
+  }
+
   .utility-strip__meta {
     display: none;
   }
@@ -2396,6 +2517,7 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .orbit-rotor,
   .orbit-node-counter,
   .orbit-node-btn,
